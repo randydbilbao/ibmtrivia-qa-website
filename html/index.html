@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM Trivia - Questions & Answers</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        const questions = [
+            {
+                question: "What does IBM stand for?",
+                answer: "International Business Machines"
+            },
+            {
+                question: "In what year was IBM officially founded?",
+                answer: "1911"
+            },
+            {
+                question: "What was IBM originally called before becoming IBM?",
+                answer: "Computing-Tabulating-Recording Company (CTR)"
+            },
+            {
+                question: "Which IBM supercomputer defeated chess champion Garry Kasparov in 1997?",
+                answer: "Deep Blue"
+            },
+            {
+                question: "What is the name of IBM's artificial intelligence system that won Jeopardy! in 2011?",
+                answer: "IBM Watson"
+            },
+            {
+                question: "Which programming language was developed with significant contributions from IBM and is widely used for enterprise systems?",
+                answer: "COBOL"
+            },
+            {
+                question: "What is the nickname commonly used for IBM employees and culture?",
+                answer: "Big Blue"
+            },
+            {
+                question: "Which IBM product became one of the first widely adopted personal computers in 1981?",
+                answer: "IBM Personal Computer"
+            },
+            {
+                question: "Who served as IBM's CEO from 1993 to 2002 and helped turn the company around financially?",
+                answer: "Lou Gerstner"
+            },
+            {
+                question: "What IBM division focuses on cloud computing and AI solutions today?",
+                answer: "IBM Consulting"
+            },
+            {
+                question: "Which operating system was originally developed by IBM for enterprise mainframes?",
+                answer: "z/OS"
+            },
+            {
+                question: "IBM is headquartered in which U.S. state?",
+                answer: "New York"
+            },
+            {
+                question: "What does the \"Think\" slogan represent in IBM's company culture?",
+                answer: "Innovation, problem-solving, and continuous learning"
+            },
+            {
+                question: "Which IBM invention earned the company a Nobel Prize contribution in the field of physics?",
+                answer: "The Scanning Tunneling Microscope (STM)"
+            },
+            {
+                question: "What is the name of IBM's quantum computing initiative?",
+                answer: "IBM Quantum"
+            },
+            {
+                question: "Which famous striped logo designer created the IBM logo still recognized today?",
+                answer: "Paul Rand"
+            },
+            {
+                question: "What storage medium did IBM help popularize in the 1950s for data processing?",
+                answer: "Magnetic hard disk storage"
+            },
+            {
+                question: "IBM Research developed what famous relational database technology concept?",
+                answer: "SQL (Structured Query Language)"
+            },
+            {
+                question: "Which annual IBM event showcases innovations, technology, and business solutions?",
+                answer: "IBM Think"
+            },
+            {
+                question: "IBM is often associated with what company color nickname?",
+                answer: "Big Blue"
+            },
+            {
+                question: "What does AI stand for in technology?",
+                choices: ["Automated Intelligence", "Artificial Intelligence", "Advanced Integration", "Algorithmic Interface"],
+                answer: "Artificial Intelligence",
+                correctIndex: 1
+            },
+            {
+                question: "Which neural network architecture is primarily used for image recognition?",
+                choices: ["RNN", "LSTM", "CNN", "GAN"],
+                answer: "CNN (Convolutional Neural Network)",
+                correctIndex: 2
+            },
+            {
+                question: "What does GPU stand for in computing?",
+                choices: ["General Processing Unit", "Graphics Processing Unit", "Global Processing Unit", "Graphical Performance Unit"],
+                answer: "Graphics Processing Unit",
+                correctIndex: 1
+            },
+            {
+                question: "Which company developed the Transformer architecture that powers modern LLMs?",
+                choices: ["OpenAI", "Google", "Meta", "Microsoft"],
+                answer: "Google",
+                correctIndex: 1
+            },
+            {
+                question: "What is the primary programming language used for machine learning?",
+                choices: ["Java", "C++", "Python", "JavaScript"],
+                answer: "Python",
+                correctIndex: 2
+            },
+            {
+                question: "What does NLP stand for in AI?",
+                choices: ["Natural Language Processing", "Neural Learning Protocol", "Network Layer Processing", "Numerical Logic Programming"],
+                answer: "Natural Language Processing",
+                correctIndex: 0
+            },
+            {
+                question: "Which algorithm is commonly used for training neural networks?",
+                choices: ["Bubble Sort", "Backpropagation", "Binary Search", "Quick Sort"],
+                answer: "Backpropagation",
+                correctIndex: 1
+            },
+            {
+                question: "What is the name of OpenAI's language model series?",
+                choices: ["BERT", "GPT", "T5", "BLOOM"],
+                answer: "GPT (Generative Pre-trained Transformer)",
+                correctIndex: 1
+            },
+            {
+                question: "Which technology enables computers to learn from data without explicit programming?",
+                choices: ["Cloud Computing", "Machine Learning", "Blockchain", "Quantum Computing"],
+                answer: "Machine Learning",
+                correctIndex: 1
+            },
+            {
+                question: "What does IoT stand for?",
+                choices: ["Internet of Things", "Integration of Technology", "Interface of Tools", "Intelligence of Terminals"],
+                answer: "Internet of Things",
+                correctIndex: 0
+            },
+            {
+                question: "Which framework is developed by Google for machine learning?",
+                choices: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn"],
+                answer: "TensorFlow",
+                correctIndex: 1
+            },
+            {
+                question: "What is the main advantage of quantum computing over classical computing?",
+                choices: ["Lower cost", "Parallel processing of multiple states", "Easier programming", "Better graphics"],
+                answer: "Parallel processing of multiple states",
+                correctIndex: 1
+            },
+            {
+                question: "Which AI technique mimics the human brain's structure?",
+                choices: ["Decision Trees", "Neural Networks", "Linear Regression", "K-Means Clustering"],
+                answer: "Neural Networks",
+                correctIndex: 1
+            },
+            {
+                question: "What does API stand for in software development?",
+                choices: ["Application Programming Interface", "Advanced Programming Integration", "Automated Process Interface", "Application Process Integration"],
+                answer: "Application Programming Interface",
+                correctIndex: 0
+            },
+            {
+                question: "Which cloud service model provides the most control over infrastructure?",
+                choices: ["SaaS", "PaaS", "IaaS", "FaaS"],
+                answer: "IaaS (Infrastructure as a Service)",
+                correctIndex: 2
+            },
+            {
+                question: "What is the primary purpose of a GAN (Generative Adversarial Network)?",
+                choices: ["Data classification", "Generate new data", "Data compression", "Data encryption"],
+                answer: "Generate new data",
+                correctIndex: 1
+            },
+            {
+                question: "Which protocol is the foundation of the World Wide Web?",
+                choices: ["FTP", "SMTP", "HTTP", "SSH"],
+                answer: "HTTP (Hypertext Transfer Protocol)",
+                correctIndex: 2
+            },
+            {
+                question: "What does DevOps combine?",
+                choices: ["Design and Operations", "Development and Operations", "Deployment and Optimization", "Database and Operations"],
+                answer: "Development and Operations",
+                correctIndex: 1
+            },
+            {
+                question: "Which data structure uses LIFO (Last In First Out)?",
+                choices: ["Queue", "Stack", "Array", "Linked List"],
+                answer: "Stack",
+                correctIndex: 1
+            },
+            {
+                question: "What is the main purpose of Docker in software development?",
+                choices: ["Version control", "Containerization", "Code compilation", "Database management"],
+                answer: "Containerization",
+                correctIndex: 1
+            },
+            {
+                question: "Which AI model type is best for sequential data like text or time series?",
+                choices: ["CNN", "RNN", "SVM", "Random Forest"],
+                answer: "RNN (Recurrent Neural Network)",
+                correctIndex: 1
+            },
+            {
+                question: "What does REST stand for in API design?",
+                choices: ["Remote Execution State Transfer", "Representational State Transfer", "Rapid Execution Service Technology", "Resource Execution State Technology"],
+                answer: "Representational State Transfer",
+                correctIndex: 1
+            },
+            {
+                question: "Which database type is MongoDB?",
+                choices: ["Relational", "NoSQL", "Graph", "Time-series"],
+                answer: "NoSQL",
+                correctIndex: 1
+            },
+            {
+                question: "What is the primary function of Kubernetes?",
+                choices: ["Code versioning", "Container orchestration", "Database management", "Web hosting"],
+                answer: "Container orchestration",
+                correctIndex: 1
+            },
+            {
+                question: "Which encryption algorithm is considered quantum-resistant?",
+                choices: ["RSA", "AES", "Lattice-based cryptography", "MD5"],
+                answer: "Lattice-based cryptography",
+                correctIndex: 2
+            },
+            {
+                question: "What does BERT stand for in NLP?",
+                choices: ["Basic Encoding Representation Technique", "Bidirectional Encoder Representations from Transformers", "Binary Encoding Recognition Technology", "Baseline Evaluation Recognition Tool"],
+                answer: "Bidirectional Encoder Representations from Transformers",
+                correctIndex: 1
+            },
+            {
+                question: "Which technology enables decentralized and immutable record-keeping?",
+                choices: ["Cloud Computing", "Blockchain", "Edge Computing", "Fog Computing"],
+                answer: "Blockchain",
+                correctIndex: 1
+            },
+            {
+                question: "What is the main advantage of edge computing?",
+                choices: ["Centralized processing", "Reduced latency", "Higher costs", "Complex setup"],
+                answer: "Reduced latency",
+                correctIndex: 1
+            },
+            {
+                question: "Which AI technique is used for autonomous vehicle navigation?",
+                choices: ["Supervised Learning", "Reinforcement Learning", "Unsupervised Learning", "Semi-supervised Learning"],
+                answer: "Reinforcement Learning",
+                correctIndex: 1
+            },
+            {
+                question: "What does CI/CD stand for in software development?",
+                choices: ["Code Integration/Code Deployment", "Continuous Integration/Continuous Deployment", "Central Integration/Central Distribution", "Computer Integration/Computer Development"],
+                answer: "Continuous Integration/Continuous Deployment",
+                correctIndex: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answerVisible = false;
+        let selectedChoice = null;
+
+        function loadQuestion() {
+            document.getElementById('question-number').textContent = currentQuestion + 1;
+            document.getElementById('total-questions').textContent = questions.length;
+            document.getElementById('question-text').textContent = questions[currentQuestion].question;
+            
+            const choicesContainer = document.getElementById('choices-container');
+            const answerText = document.getElementById('answer-text');
+            
+            // Check if question has multiple choices
+            if (questions[currentQuestion].choices) {
+                choicesContainer.style.display = 'block';
+                choicesContainer.innerHTML = '';
+                const labels = ['A', 'B', 'C', 'D'];
+                questions[currentQuestion].choices.forEach((choice, index) => {
+                    const choiceDiv = document.createElement('div');
+                    choiceDiv.className = 'choice-item';
+                    choiceDiv.innerHTML = `<span class="choice-label">${labels[index]}.</span> ${choice}`;
+                    choicesContainer.appendChild(choiceDiv);
+                });
+                answerText.textContent = questions[currentQuestion].answer;
+            } else {
+                choicesContainer.style.display = 'none';
+                answerText.textContent = questions[currentQuestion].answer;
+            }
+            
+            document.getElementById('answer-section').style.display = 'none';
+            document.getElementById('view-answer-btn').textContent = 'View Answer';
+            answerVisible = false;
+            selectedChoice = null;
+
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').disabled = currentQuestion === questions.length - 1;
+
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        function toggleAnswer() {
+            const answerSection = document.getElementById('answer-section');
+            const button = document.getElementById('view-answer-btn');
+            
+            if (answerVisible) {
+                answerSection.style.display = 'none';
+                button.textContent = 'View Answer';
+                answerVisible = false;
+            } else {
+                answerSection.style.display = 'block';
+                button.textContent = 'Hide Answer';
+                answerVisible = true;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IBM & Technology Trivia</h1>
+            <p class="subtitle">Test Your Knowledge About IBM, AI, and Modern Technology</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <main class="quiz-container">
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-counter">
+                        Question <span id="question-number">1</span> of <span id="total-questions">50</span>
+                    </span>
+                </div>
+                
+                <div class="question-content">
+                    <h2 id="question-text"></h2>
+                </div>
+
+                <div id="choices-container" class="choices-container"></div>
+
+                <button class="view-answer-btn" id="view-answer-btn" onclick="toggleAnswer()">View Answer</button>
+
+                <div class="answer-section" id="answer-section">
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer-content" id="answer-text"></div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn" onclick="prevQuestion()">
+                    ← Previous
+                </button>
+                <button class="nav-btn" id="next-btn" onclick="nextQuestion()">
+                    Next →
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 IBM & Technology Trivia Website | Educational Purpose</p>
+        </footer>
+    </div>
+</body>
+</html>
